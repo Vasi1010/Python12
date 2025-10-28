@@ -1,0 +1,92 @@
+class Stack:
+    """
+    A simple stack implementation using a Python list.
+    """
+    
+    def __init__(self):
+        """
+        Initializes an empty stack.
+        """
+        self.items = []
+
+    def push(self, item):
+        """
+        Adds an item to the top of the stack.
+        """
+        self.items.append(item)
+        print(f"Pushed: {item}")
+
+    def pop(self):
+        """
+        Removes and returns the item from the top of the stack.
+        Returns None if the stack is empty.
+        """
+        if self.is_empty():
+            print("Error: Stack is empty. Cannot pop.")
+            return None
+            
+        item = self.items.pop()
+        print(f"Popped: {item}")
+        return item
+
+    def peek(self):
+        """
+        Returns the item at the top of the stack without removing it.
+        Returns None if the stack is empty.
+        """
+        if self.is_empty():
+            print("Stack is empty. Cannot peek.")
+            return None
+            
+        return self.items[-1]
+
+    def is_empty(self):
+        """
+        Checks if the stack is empty.
+        Returns True if empty, False otherwise.
+        """
+        return len(self.items) == 0
+
+    def size(self):
+        """
+        Returns the number of items in the stack.
+        """
+        return len(self.items)
+
+    def __str__(self):
+        """
+        Returns a string representation of the stack.
+        """
+        if self.is_empty():
+            return "Stack (empty)"
+        # Shows the top of the stack on the right
+        return f"Stack (Bottom -> Top): {self.items}"
+
+
+# --- Main program to demonstrate the Stack ---
+if __name__ == "__main__":
+    
+    s = Stack()
+
+    print(f"Is stack empty? {s.is_empty()}") # Output: True
+
+    # Push items
+    s.push(10)
+    s.push(20)
+    s.push(30)
+    
+    print(s) # Output: Stack (Bottom -> Top): [10, 20, 30]
+    
+    # Check size
+    print(f"Size of stack: {s.size()}") # Output: 3
+    
+    # Peek at the top item
+    print(f"Top item (peek): {s.peek()}") # Output: 30
+    
+    # Pop an item
+    s.pop() # Output: Popped: 30
+    print(s) # Output: Stack (Bottom -> Top): [10, 20]
+    
+    # Pop remaining items
+    s.pop() # Output: Popped: 20
+    s.pop() # Output
